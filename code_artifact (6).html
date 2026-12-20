@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رحلة اكتشاف أسرار لغة الضاد | ابتدائية الطموح</title>
+    <!-- استيراد Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استيراد خطوط عربية جميلة (Amiri للخطوط التراثية والعناوين، Tajawal للنصوص) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- مكتبة Tone.js للمؤثرات الصوتية بدون روابط خارجية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- مكتبة Canvas Confetti للمؤثرات الاحتفالية -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#0B4D3C',
+                        emeraldLight: '#137A5E',
+                        emeraldSoft: '#EBF5F0',
+                        goldPrimary: '#C5A059',
+                        goldBright: '#E5C158',
+                        goldDark: '#9A7835',
+                        creamBg: '#FAF7F0',
+                    },
+                    fontFamily: {
+                        amiri: ['Amiri', 'serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FAF7F0;
+            background-image: radial-gradient(#C5A059 0.75px, transparent 0.75px), radial-gradient(#0B4D3C 0.5px, #FAF7F0 0.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            background-blend-mode: multiply;
+            color: #1A2E25;
+        }
+
+        /* زخرفة عربية خفيفة للبطاقات */
+        .arabesque-border {
+            position: relative;
+            border: 2px solid #C5A059;
+            box-shadow: 0 10px 30px -10px rgba(11, 77, 60, 0.15);
+        }
+        .arabesque-border::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border: 1px dashed rgba(197, 160, 89, 0.5);
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        /* تأثير الحرف الذهبي */
+        .gold-coin {
+            background: linear-gradient(135deg, #F3D97E 0%, #C5A059 50%, #9A7835 100%);
+            box-shadow: 0 4px 12px rgba(154, 120, 53, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* حركة اهتزاز عند الإجابة الخاطئة */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* حركة ظهور ناعمة */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* حركة نبض للمرحلة الحالية */
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(229, 193, 88, 0.7); }
+            50% { box-shadow: 0 0 0 12px rgba(229, 193, 88, 0); }
+        }
+        .current-stage-pulse {
+            animation: pulseGold 2s infinite;
+        }
+
+        /* تنسيقات طباعة الشهادة */
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-printable, #certificate-printable * { visibility: visible; }
+            #certificate-printable {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100vw;
+                height: 100vh;
+                margin: 0;
+                padding: 20px;
+                background: #FAF7F0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                box-shadow: none !important;
+            }
+            .no-print { display: none !important; }
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #FAF7F0; }
+        ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9A7835; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-goldPrimary selection:text-white">
+
+    <!-- الشريط العلوي (يظهر بعد تسجيل الدخول) -->
+    <header id="app-header" class="hidden sticky top-0 z-30 bg-emeraldDeep/95 backdrop-blur-md text-white shadow-lg border-b-2 border-goldPrimary no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full gold-coin flex items-center justify-center text-emeraldDeep font-amiri font-bold text-2xl">
+                    ض
+                </div>
+                <div>
+                    <h1 class="font-amiri font-bold text-lg sm:text-xl leading-tight text-goldBright">رحلة اكتشاف أسرار لغة الضاد</h1>
+                    <p class="text-xs text-emeraldSoft/80">المتسابق/ـة: <span id="header-player-name" class="font-bold text-white"></span></p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-4">
+                <div class="bg-white/10 rounded-full px-3 py-1.5 flex items-center gap-2 text-xs sm:text-sm border border-goldPrimary/40">
+                    <i class="fa-solid fa-gem text-goldBright"></i>
+                    <span>المراحل: <strong id="header-progress-text" class="text-goldBright">0 / 24</strong></span>
+                </div>
+                <button onclick="toggleSound()" id="sound-toggle-btn" title="تشغيل/كتم الصوت" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition border border-white/20">
+                    <i class="fa-solid fa-volume-high text-goldBright"></i>
+                </button>
+                <button onclick="openQuestionManager()" title="إدارة وتعديل الأسئلة" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition border border-white/20">
+                    <i class="fa-solid fa-gear text-goldBright"></i>
+                </button>
+            </div>
+        </div>
+        <!-- شريط التقدم الرفيع -->
+        <div class="w-full h-1.5 bg-emerald-950">
+            <div id="top-progress-bar" class="h-full bg-gradient-to-l from-goldBright to-goldPrimary transition-all duration-700" style="width: 0%;"></div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 w-full max-w-6xl mx-auto">
+
+        <!-- 1. شاشة البداية وتسجيل الاسم -->
+        <section id="welcome-screen" class="w-full max-w-2xl animate-fade-in-up">
+            <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-10 arabesque-border text-center relative overflow-hidden">
+                <!-- زخرفة زاوية -->
+                <div class="text-goldPrimary text-3xl mb-2 opacity-80">
+                    <i class="fa-solid fa-star-and-crescent"></i>
+                </div>
+                <p class="text-emeraldLight font-bold text-sm sm:text-base tracking-wide mb-2">ابتدائية الطموح • مبادرة مسابقة اللغة العربية لأولياء الأمور</p>
+                <h1 class="font-amiri font-bold text-3xl sm:text-5xl text-emeraldDeep mb-4 leading-snug">
+                    رحلة اكتشاف أسرار<br>
+                    <span class="text-goldPrimary">لغة الضاد</span>
+                </h1>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed max-w-lg mx-auto mb-6">
+                    خوضوا رحلة معرفية شيّقة عبر <strong>24 مرحلة</strong> متتابعة من كنوز اللغة العربية. في كل مرحلة ثلاثة أسئلة؛ عند الإجابة عنها جميعاً تحصلون على <strong>حرف ذهبي</strong> يوضع في مكانه لكشف العبارة السرية في نهاية الرحلة!
+                </p>
+
+                <!-- مربع إدخال الاسم -->
+                <div class="max-w-md mx-auto bg-emeraldSoft/70 p-5 rounded-2xl border border-emeraldDeep/15 mb-6">
+                    <label for="player-name-input" class="block text-emeraldDeep font-bold mb-2 text-right">
+                        <i class="fa-solid fa-feather-pointed text-goldPrimary ml-1"></i>
+                        سجّل اسمك الكريم لبدء الرحلة:
+                    </label>
+                    <input type="text" id="player-name-input" placeholder="مثال: أم محمد / أبو خالد"
+                        class="w-full px-4 py-3 rounded-xl border-2 border-goldPrimary/50 focus:border-emeraldDeep focus:outline-none text-emeraldDeep font-bold text-center text-lg bg-white transition">
+                    <p id="name-error" class="hidden text-red-600 text-xs font-bold mt-2">الرجاء كتابة الاسم قبل البدء بالمسابقة.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="startCompetition()" class="w-full sm:w-auto px-10 py-3.5 rounded-full bg-gradient-to-l from-emeraldDeep to-emeraldLight text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 transition flex items-center justify-center gap-2 border-2 border-goldBright">
+                        <span>ابدأ الرحلة</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button id="continue-btn" onclick="continueCompetition()" class="hidden w-full sm:w-auto px-8 py-3.5 rounded-full bg-goldPrimary/20 text-emeraldDeep font-bold text-base border border-goldPrimary hover:bg-goldPrimary/30 transition">
+                        استكمال رحلتي السابقة
+                    </button>
+                </div>
+
+                <!-- تذييل بسيط بأسماء المدرسة والقيادة -->
+                <div class="mt-8 pt-4 border-t border-goldPrimary/30 text-xs text-gray-500 flex flex-wrap justify-center gap-x-4 gap-y-1">
+                    <span>المدرسة: <strong class="text-emeraldDeep">ابتدائية الطموح</strong></span>
+                    <span>•</span>
+                    <span>مديرة المدرسة: <strong class="text-emeraldDeep">ريما حزام</strong></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. شاشة الخريطة التفاعلية والعبارة السرية -->
+        <section id="map-screen" class="hidden w-full animate-fade-in-up space-y-6">
+
+            <!-- لوحة العبارة السرية (الكنز المخفي) -->
+            <div class="bg-white/95 rounded-3xl p-5 sm:p-6 arabesque-border text-center">
+                <div class="flex items-center justify-center gap-2 text-emeraldDeep font-bold mb-3">
+                    <i class="fa-solid fa-scroll text-goldPrimary"></i>
+                    <h2 class="font-amiri text-xl sm:text-2xl">العبارة السرية المكنوزة</h2>
+                    <i class="fa-solid fa-scroll text-goldPrimary"></i>
+                </div>
+                <p class="text-xs text-gray-500 mb-4">اجتز المراحل لجمع الحروف الذهبية وكشف العبارة كاملة (24 حرفاً)</p>
+                
+                <!-- شبكة كلمات العبارة السرية -->
+                <div id="secret-phrase-container" class="flex flex-wrap justify-center gap-x-5 gap-y-3 py-2" dir="rtl">
+                    <!-- يتم توليدها برمجياً -->
+                </div>
+            </div>
+
+            <!-- خريطة المراحل الـ 24 -->
+            <div class="bg-white/90 rounded-3xl p-5 sm:p-8 shadow-md border border-goldPrimary/40">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6 border-b border-goldPrimary/20 pb-3">
+                    <h3 class="font-amiri font-bold text-2xl text-emeraldDeep flex items-center gap-2">
+                        <i class="fa-solid fa-map-location-dot text-goldPrimary"></i>
+                        خريطة كنوز اللغة العربية
+                    </h3>
+                    <div class="flex items-center gap-3 text-xs font-bold">
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-goldPrimary inline-block"></span> مكتملة</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-emeraldDeep inline-block"></span> الحالية</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-gray-300 inline-block"></span> مغلقة</span>
+                    </div>
+                </div>
+
+                <!-- شبكة المراحل -->
+                <div id="stages-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4">
+                    <!-- يتم توليد الـ 24 مرحلة برمجياً -->
+                </div>
+
+                <!-- زر عرض الشهادة إذا اكتملت جميع المراحل -->
+                <div id="final-cert-banner" class="hidden mt-8 text-center bg-emeraldSoft p-6 rounded-2xl border-2 border-goldPrimary">
+                    <p class="font-amiri font-bold text-2xl text-emeraldDeep mb-3">تهانينا! لقد أتممت جميع المراحل وكشفت العبارة السرية كاملة!</p>
+                    <button onclick="showFinalCelebration()" class="px-8 py-3 rounded-full gold-coin text-emeraldDeep font-bold text-lg hover:scale-105 transition">
+                        <i class="fa-solid fa-award ml-2"></i> عرض التهنئة والشهادة الإلكترونية
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. شاشة الأسئلة (المرحلة الحالية) -->
+        <section id="quiz-screen" class="hidden w-full max-w-3xl animate-fade-in-up">
+            <div class="bg-white/95 rounded-3xl p-5 sm:p-8 arabesque-border relative">
+                <!-- شريط معلومات المرحلة -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-goldPrimary/30">
+                    <button onclick="backToMap()" class="text-emeraldDeep hover:text-goldDark font-bold text-sm flex items-center gap-1.5 bg-emeraldSoft px-3 py-1.5 rounded-full transition">
+                        <i class="fa-solid fa-arrow-right"></i> العودة للخريطة
+                    </button>
+                    <div class="text-center">
+                        <span id="quiz-stage-title" class="font-amiri font-bold text-xl text-emeraldDeep">المرحلة 1</span>
+                        <span id="quiz-category-badge" class="block text-xs font-bold text-goldDark bg-goldPrimary/15 px-3 py-0.5 rounded-full mt-1">النحو والصرف</span>
+                    </div>
+                    <!-- مؤشر الأسئلة الثلاثة -->
+                    <div class="flex items-center gap-1.5" id="stage-q-dots">
+                        <!-- 3 نقاط -->
+                    </div>
+                </div>
+
+                <!-- نص السؤال -->
+                <div class="min-h-[100px] flex items-center justify-center text-center my-6">
+                    <h2 id="question-text" class="font-amiri font-bold text-2xl sm:text-3xl text-emeraldDeep leading-relaxed">
+                        <!-- نص السؤال -->
+                    </h2>
+                </div>
+
+                <!-- خيارات الإجابة -->
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-6">
+                    <!-- أزرار الخيارات -->
+                </div>
+
+                <!-- رسالة التغذية الراجعة (تشجيع أو إعادة محاولة) -->
+                <div id="feedback-box" class="hidden rounded-2xl p-4 text-center font-bold transition-all">
+                    <p id="feedback-text" class="text-base sm:text-lg"></p>
+                    <button id="next-q-btn" onclick="handleNextStep()" class="hidden mt-3 px-8 py-2.5 rounded-full bg-emeraldDeep text-white font-bold hover:bg-emeraldLight transition shadow">
+                        السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. شاشة الاحتفال النهائي والشهادة الإلكترونية -->
+        <section id="victory-screen" class="hidden w-full max-w-4xl animate-fade-in-up space-y-6">
+            <!-- رسالة التهنئة -->
+            <div class="bg-emeraldDeep text-white rounded-3xl p-6 sm:p-8 text-center border-2 border-goldBright shadow-xl no-print">
+                <div class="text-5xl mb-3">🏆✨</div>
+                <h2 class="font-amiri font-bold text-3xl sm:text-4xl text-goldBright mb-3">ألف مبارك الفوز والاجتياز!</h2>
+                <p class="text-base sm:text-xl leading-relaxed max-w-2xl mx-auto mb-5">
+                    «تهانينا! لقد أبدعت في رحلة لغة الضاد، وأثبتَّ أن لغتنا العربية هويتنا وفخرنا واعتزازنا».
+                </p>
+                <div class="inline-block bg-white/10 px-6 py-3 rounded-2xl border border-goldPrimary/60">
+                    <p class="text-xs text-goldBright mb-1">العبارة السرية الكاملة:</p>
+                    <p class="font-amiri font-bold text-2xl sm:text-3xl text-white tracking-wide">
+                        «لغتي هويتي ووطني يسكن كلماتي»
+                    </p>
+                </div>
+            </div>
+
+            <!-- الشهادة الإلكترونية القابلة للطباعة -->
+            <div id="certificate-printable" class="bg-creamBg rounded-2xl p-6 sm:p-10 arabesque-border text-center relative overflow-hidden shadow-2xl">
+                <!-- زوايا زخرفية -->
+                <div class="border-4 border-double border-goldPrimary/80 rounded-xl p-6 sm:p-8 bg-white/80">
+                    <div class="flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm font-bold text-emeraldDeep mb-6 gap-2">
+                        <div>المملكة العربية السعودية<br>وزارة التعليم</div>
+                        <div class="w-16 h-16 rounded-full gold-coin flex items-center justify-center text-emeraldDeep font-amiri font-bold text-4xl shadow">
+                            ض
+                        </div>
+                        <div>ابتدائية الطموح<br>مبادرة اللغة العربية</div>
+                    </div>
+
+                    <h1 class="font-amiri font-bold text-3xl sm:text-5xl text-emeraldDeep mb-2">شهادة اجتياز وتميّز</h1>
+                    <p class="text-goldDark font-bold text-sm sm:text-base mb-6">مسابقة «رحلة اكتشاف أسرار لغة الضاد» لأولياء الأمور</p>
+
+                    <p class="text-gray-700 text-base sm:text-lg mb-3">تتقدم إدارة ومعلمات <strong>ابتدائية الطموح</strong> بوافر الشكر والتقدير لـ:</p>
+
+                    <div class="my-4 py-2 border-b-2 border-goldPrimary max-w-md mx-auto">
+                        <span id="cert-player-name" class="font-amiri font-bold text-3xl sm:text-4xl text-emeraldDeep">اسم المتسابق</span>
+                    </div>
+
+                    <p class="text-gray-700 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto my-5">
+                        وذلك لإتمامه بنجاح جميع مراحل المسابقة الـ <strong>(24)</strong> وكشف العبارة السرية:
+                        <br>
+                        <strong class="font-amiri text-xl text-emeraldDeep">«لغتي هويتي ووطني يسكن كلماتي»</strong>
+                        <br>
+                        سائلين الله له دوام التوفيق والعطاء في خدمة لغة القرآن الكريم.
+                    </p>
+
+                    <!-- أسماء المعلمات المنفذات ومديرة المدرسة -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 pt-6 border-t border-goldPrimary/40 text-sm">
+                        <div class="text-center md:text-right">
+                            <p class="font-bold text-emeraldDeep mb-2 text-base"><i class="fa-solid fa-pen-nib text-goldPrimary ml-1"></i> إعداد وتنفيذ المعلمات:</p>
+                            <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-gray-700 font-medium text-xs sm:text-sm">
+                                <span>• مها العلياني</span>
+                                <span>• تومه القحطاني</span>
+                                <span>• اميره الشريفي</span>
+                                <span>• فوزية الاسمري</span>
+                                <span>• نجلاء عسيري</span>
+                                <span>• ايمان فلاح</span>
+                                <span>• منير الطفاح</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center justify-center md:border-r md:border-goldPrimary/30">
+                            <p class="font-bold text-emeraldDeep text-base mb-1">مديرة المدرسة</p>
+                            <p class="font-amiri font-bold text-2xl text-goldDark">ريما حزام</p>
+                            <p class="text-xs text-gray-500 mt-1">ابتدائية الطموح</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم أسفل الشهادة -->
+            <div class="flex flex-wrap justify-center gap-3 no-print">
+                <button onclick="window.print()" class="px-8 py-3 rounded-full bg-emeraldDeep text-white font-bold shadow-lg hover:bg-emeraldLight transition flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> طباعة / حفظ الشهادة (PDF)
+                </button>
+                <button onclick="backToMap()" class="px-6 py-3 rounded-full bg-white text-emeraldDeep border border-goldPrimary font-bold hover:bg-emeraldSoft transition">
+                    العودة للخريطة
+                </button>
+                <button onclick="resetGameConfirm()" class="px-6 py-3 rounded-full bg-red-50 text-red-700 border border-red-200 font-bold hover:bg-red-100 transition">
+                    بدء مسابقة جديدة
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- نافذة منبثقة (Modal) لاكتساب الحرف الذهبي بعد كل مرحلة -->
+    <div id="letter-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center arabesque-border animate-fade-in-up">
+            <p class="text-emeraldLight font-bold text-sm mb-1">أحسنت! اجتزت المرحلة بنجاح</p>
+            <h3 id="modal-stage-name" class="font-amiri font-bold text-3xl text-emeraldDeep mb-4">حصلت على كنز جديد!</h3>
+            <div class="w-28 h-28 mx-auto rounded-full gold-coin flex items-center justify-center text-emeraldDeep font-amiri font-bold text-6xl my-4 transform hover:scale-110 transition">
+                <span id="modal-earned-letter">ل</span>
+            </div>
+            <p class="text-gray-600 text-sm mb-6">تمت إضافة هذا الحرف الذهبي إلى مكانه المخصص في العبارة السرية!</p>
+            <button onclick="closeLetterModal()" class="w-full py-3 rounded-full bg-emeraldDeep text-white font-bold text-lg hover:bg-emeraldLight transition shadow">
+                متابعة الرحلة
+            </button>
+        </div>
+    </div>
+
+    <!-- نافذة إدارة وتعديل الأسئلة (تتيح للمعلمات إضافة أو تعديل الأسئلة بسهولة) -->
+    <div id="manager-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl p-6 max-w-2xl w-full max-h-[90vh] flex flex-col arabesque-border">
+            <div class="flex justify-between items-center border-b border-goldPrimary/30 pb-3 mb-4">
+                <h3 class="font-amiri font-bold text-2xl text-emeraldDeep"><i class="fa-solid fa-pen-to-square text-goldPrimary ml-2"></i>إدارة وتعديل الأسئلة</h3>
+                <button onclick="closeQuestionManager()" class="text-gray-400 hover:text-red-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-gray-600 mb-3">يمكنك تعديل نص أي سؤال أو خياراته أو استعادة الأسئلة الافتراضية. يتم حفظ التعديلات تلقائياً في المتصفح.</p>
+            <div class="flex items-center gap-2 mb-3">
+                <label class="text-sm font-bold text-emeraldDeep">اختر المرحلة:</label>
+                <select id="manager-stage-select" onchange="renderManagerQuestions()" class="border border-goldPrimary rounded-lg px-3 py-1.5 text-sm font-bold text-emeraldDeep bg-emeraldSoft"></select>
+            </div>
+            <div id="manager-questions-list" class="overflow-y-auto space-y-4 pr-1 flex-grow">
+                <!-- قائمة الأسئلة للتعديل -->
+            </div>
+            <div class="flex justify-between items-center pt-4 mt-4 border-t border-goldPrimary/30 gap-2">
+                <button onclick="restoreDefaultQuestions()" class="text-xs text-red-600 font-bold hover:underline">استعادة الأسئلة الافتراضية</button>
+                <div class="flex gap-2">
+                    <button onclick="saveManagerChanges()" class="px-5 py-2 rounded-full bg-emeraldDeep text-white text-sm font-bold hover:bg-emeraldLight transition">حفظ التعديلات</button>
+                    <button onclick="closeQuestionManager()" class="px-4 py-2 rounded-full bg-gray-200 text-gray-700 text-sm font-bold">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="text-center py-4 text-xs text-gray-500 border-t border-goldPrimary/20 bg-white/50 no-print">
+        <p>جميع الحقوق محفوظة © <strong>ابتدائية الطموح</strong> — مبادرة «رحلة اكتشاف أسرار لغة الضاد»</p>
+    </footer>
+
+    <script>
+        /* =========================================================
+           1. بيانات العبارة السرية والمراحل الـ 24 (72 سؤالاً)
+           ========================================================= */
+        // العبارة السرية: «لغتي هويتي ووطني يسكن كلماتي» (24 حرفاً بدون المسافات)
+        const SECRET_WORDS = ["لغتي", "هويتي", "ووطني", "يسكن", "كلماتي"];
+        const SECRET_LETTERS = SECRET_WORDS.join("").split(""); // طول المصفوفة = 24 حرفاً
+
+        // قاعدة البيانات الافتراضية للـ 24 مرحلة (كل مرحلة بها 3 أسئلة منوعة)
+        const DEFAULT_STAGES_DATA = [
+            {
+                id: 1, category: "النحو والصرف",
+                questions: [
+                    { q: "ما إعراب كلمة (الطالبُ) في جملة: «حضرَ الطالبُ مبكرًا»؟", options: ["فاعل مرفوع بالضمة", "مبتدأ مرفوع", "مفعول به منصوب", "خبر مرفوع"], ans: 0 },
+                    { q: "أيُّ الكلمات الآتية تُعدّ جمعَ مذكرٍ سالمًا؟", options: ["مساجد", "معلمون", "شياطين", "مساكين"], ans: 1 },
+                    { q: "ما نوع الفعل في جملة: «اقرأْ كتابَك بتأنٍّ»؟", options: ["ماضٍ", "مضارع", "أمر", "ناقص"], ans: 2 }
+                ]
+            },
+            {
+                id: 2, category: "الإملاء",
+                questions: [
+                    { q: "ما الكتابة الصحيحة للكلمة في جملة: «هذا ___ ناجحٌ»؟", options: ["إمرءٌ", "امرؤٌ", "أمرؤٌ", "امرأٌ"], ans: 1 },
+                    { q: "تُكتب الهمزة المتوسطة في كلمة (مؤمن) على واو لأنها:", options: ["مضمومة وما قبلها مفتوح", "ساكنة وما قبلها مضموم", "مفتوحة وما قبلها مضموم", "مضمومة وما قبلها ساكن"], ans: 1 },
+                    { q: "أيُّ الكلمات الآتية همزتُها همزةُ وصلٍ؟", options: ["أحمد", "إسلام", "استغفار", "إكرام"], ans: 2 }
+                ]
+            },
+            {
+                id: 3, category: "المفردات والمعاني",
+                questions: [
+                    { q: "ما معنى كلمة «الغَضَنفَر» في اللغة العربية؟", options: ["السيف", "الأسد", "الجبل الشاهق", "النهر الجاري"], ans: 1 },
+                    { q: "ما المقصود بـ «الثرى»؟", options: ["النجوم العالية", "التراب النَّدِيّ", "السحاب الممطر", "النور الساطع"], ans: 1 },
+                    { q: "ما معنى كلمة «العَبقَرِيّ» في أصل استخدامها؟", options: ["الذكي البارع المتميز", "الشجاع القوي", "الكريم المعطاء", "الطويل الممشوق"], ans: 0 }
+                ]
+            },
+            {
+                id: 4, category: "المرادفات والأضداد",
+                questions: [
+                    { q: "ما ضد كلمة «الْيُسْر»؟", options: ["السَّعة", "الْعُسْر", "الْفَرح", "الْقُرْب"], ans: 1 },
+                    { q: "ما مرادف كلمة «الأَوْبَة»؟", options: ["السفر", "الرجوع", "الانتظار", "الغضب"], ans: 1 },
+                    { q: "ما ضد كلمة «الْوَفَاء»؟", options: ["الغدر", "الإخلاص", "الصدق", "الكرم"], ans: 0 }
+                ]
+            },
+            {
+                id: 5, category: "الشعر العربي",
+                questions: [
+                    { q: "من القائل: «الأمُّ مدرسةٌ إذا أعددتَها ... أعددتَ شعبًا طيّبَ الأعراقِ»؟", options: ["أحمد شوقي", "حافظ إبراهيم", "المتنبي", "امرؤ القيس"], ans: 1 },
+                    { q: "من شاعر العربية الذي لُقِّب بـ «أمير الشعراء»؟", options: ["نزار قباني", "أحمد شوقي", "أبو تمام", "البحتري"], ans: 1 },
+                    { q: "أكمِل البيت للمتنبي: «على قدرِ أهلِ العزمِ تأتي العزائمُ ... وتأتي على قدرِ الكرامِ ____»:", options: ["المكارمُ", "العظائمُ", "الغنائمُ", "الأماثلُ"], ans: 0 }
+                ]
+            },
+            {
+                id: 6, category: "البلاغة",
+                questions: [
+                    { q: "«الْجُنْدِيُّ أَسَدٌ فِي الْمَعْرَكَةِ» يُعدّ هذا الأسلوب:", options: ["تشبيهاً بليغاً", "طباقاً", "جناساً", "تورية"], ans: 0 },
+                    { q: "العلاقة بين كلمتَي (الليل) و(النهار) في قولنا «يُقلِّب الله الليل والنهار» هي:", options: ["جناس", "طباق", "سجع", "ترادف"], ans: 1 },
+                    { q: "«صَلّيتُ المغربَ في المغربِ» يُسمّى التوافق اللفظي مع اختلاف المعنى:", options: ["جناساً تاماً", "طباقاً", "كناية", "تشبيهاً"], ans: 0 }
+                ]
+            },
+            {
+                id: 7, category: "الأمثال والحكم",
+                questions: [
+                    { q: "أكمِل المثل العربي: «رُبَّ أخٍ لكَ لم تَلِدْهُ ___»:", options: ["الليالي", "أمُّك", "القبيلة", "الأيام"], ans: 1 },
+                    { q: "ما المقصود بالمثل: «سبقَ السيفُ العَذَلَ»؟", options: ["الشجاعة في القتال", "مضى الأمر وفات أوان اللوم", "الحذر من الأعداء", "العدل في الحكم"], ans: 1 },
+                    { q: "يُضرب المثل «وافَقَ شَنٌّ طَبَقَة» في:", options: ["التوافق والتشابه بين اثنين", "شدة الخلاف", "سرعة الغضب", "كثرة السفر"], ans: 0 }
+                ]
+            },
+            {
+                id: 8, category: "الأدب العربي",
+                questions: [
+                    { q: "ما الاسم الذي يُطلق على القصائد الجاهلية الطويلة التي عُلِّقت على أستار الكعبة؟", options: ["المعلقات", "الموشحات", "المقامات", "الأراجيز"], ans: 0 },
+                    { q: "من مؤلِّف كتاب «كليلة ودمنة»؟", options: ["الجاحظ", "عبد الله بن المقفع", "ابن خلدون", "المتنبي"], ans: 1 },
+                    { q: "من هو عميد الأدب العربي صاحب كتاب «الأيام»؟", options: ["طه حسين", "عباس العقاد", "توفيق الحكيم", "نجيب محفوظ"], ans: 0 }
+                ]
+            },
+            {
+                id: 9, category: "جماليات اللغة العربية",
+                questions: [
+                    { q: "لماذا سُمِّيت اللغة العربية بـ «لغة الضاد»؟", options: ["لأنها أكثر حروفها", "لأنها اللغة الوحيدة التي تحتوي على صوت الضاد الفصيح", "لأن أول قصيدة بدأت بالضاد", "لأن الضاد آخر حرف"], ans: 1 },
+                    { q: "كم عدد حروف الهجاء في اللغة العربية؟", options: ["26 حرفاً", "28 حرفاً", "30 حرفاً", "24 حرفاً"], ans: 1 },
+                    { q: "ما جمع كلمة «عسل» في اللغة العربية؟", options: ["عسلون", "أعسال", "عسول", "معاسل"], ans: 1 }
+                ]
+            },
+            {
+                id: 10, category: "ألغاز لغوية",
+                questions: [
+                    { q: "كلمة عربية تُقرأ من اليمين إلى اليسار ومن اليسار إلى اليمين بنفس النطق:", options: ["كتاب", "توت", "قلم", "مدرسة"], ans: 1 },
+                    { q: "ما الشيء الذي يتكلم جميع لغات العالم دون لسان؟", options: ["الكتاب", "الصَّدَى", "الريح", "الماء"], ans: 1 },
+                    { q: "ما جمع كلمة «إمبراطور»؟", options: ["إمبراطورون", "أباطرة", "مبارطر", "بواطر"], ans: 1 }
+                ]
+            },
+            {
+                id: 11, category: "النحو والصرف",
+                questions: [
+                    { q: "من أخوات (كان) التي ترفع المبتدأ وتنصب الخبر:", options: ["إنَّ", "لعلَّ", "أصبحَ", "ليتَ"], ans: 2 },
+                    { q: "علامة نصب الأسماء الخمسة (أب، أخ، حم، فو، ذو) هي:", options: ["الفتحة", "الألف", "الياء", "الواو"], ans: 1 },
+                    { q: "الاسم الذي يبيّن هيئـة صاحبه عند وقوع الفعل يُسمّى:", options: ["حالاً", "تمييزاً", "بدلاً", "مفعولاً لأجله"], ans: 0 }
+                ]
+            },
+            {
+                id: 12, category: "الإملاء والخط",
+                questions: [
+                    { q: "الخط العربي الذي تُكتب به المصاحف عادةً لقراءته السهلة وجماله هو:", options: ["الرقعة", "النسخ", "الكوفي", "الديواني"], ans: 1 },
+                    { q: "كيف تُكتب كلمة (ابن) إذا وقعت بين عَلَمَيْن الثاني أب للأول؟", options: ["بحذف الألف (بن)", "بإثبات الألف (ابن)", "بهمزة قطع (أبن)", "بألف ممدودة"], ans: 0 },
+                    { q: "ما الكتابة الصحيحة للمثنى في: «قرأتُ ___ مفيدَيْنِ»؟", options: ["كتابين", "كتابان", "كتابات", "كتبي"], ans: 0 }
+                ]
+            },
+            {
+                id: 13, category: "المفردات والمعاني",
+                questions: [
+                    { q: "ماذا يُسمّى صوت المطر في العربية؟", options: ["خَرير", "هَزيم", "وَقع / هَطْل", "زَئير"], ans: 2 },
+                    { q: "ماذا يُسمّى «صوت الماء الجاري»؟", options: ["حفيف", "خرير", "فحيح", "هديل"], ans: 1 },
+                    { q: "ماذا يُسمّى «صوت أوراق الشجر» عند هبوب الريح؟", options: ["حفيف", "صرير", "دويّ", "عواء"], ans: 0 }
+                ]
+            },
+            {
+                id: 14, category: "المرادفات والأضداد",
+                questions: [
+                    { q: "ما مرادف كلمة «البَاسِقَة» في قوله تعالى: «والنخلَ باسقاتٍ»؟", options: ["المثمرة", "العالية المرتفعة", "القريبة", "المتفرقة"], ans: 1 },
+                    { q: "ما ضد كلمة «الْحَقِيقَة»؟", options: ["الْخَيَال", "الْعِلْم", "الْيَقِين", "الصِّدْق"], ans: 0 },
+                    { q: "ما مرادف كلمة «الْوَرَى»؟", options: ["الصحراء", "الْخَلْق والناس", "النجوم", "الزمان"], ans: 1 }
+                ]
+            },
+            {
+                id: 15, category: "الشعر العربي",
+                questions: [
+                    { q: "من قائل البيت: «إِذا غامَرتَ في شَرَفٍ مَرومِ ... فَلا تَقنَعْ بِما دونَ النُجومِ»؟", options: ["المتنبي", "عنترة بن شداد", "زهير بن أبي سلمى", "امرؤ القيس"], ans: 0 },
+                    { q: "أيٌّ من الآتي يُعدّ من «البحور الشعرية» عند الخليل بن أحمد الفراهيدي؟", options: ["بحر العرب", "البحر الطويل", "البحر الأحمر", "بحر البيان"], ans: 1 },
+                    { q: "من شاعر «الرسول ﷺ» الذي عُرف بدفاعه عن الإسلام بشعره؟", options: ["حسان بن ثابت", "طرفة بن العبد", "النابغة الذبياني", "الأعشى"], ans: 0 }
+                ]
+            },
+            {
+                id: 16, category: "البلاغة",
+                questions: [
+                    { q: "ما نوع الأسلوب في قولنا: «ما أجملَ السماءَ!»؟", options: ["أسلوب تعجب", "أسلوب نداء", "أسلوب شرط", "أسلوب نهي"], ans: 0 },
+                    { q: "قولنا: «هذا رجلٌ يَدُهُ مَبْسوطَةٌ» كنايةٌ عن:", options: ["الشجاعة", "الكرم والجود", "الحكمة", "السرعة"], ans: 1 },
+                    { q: "تُسمّى الجملة التي تحتمل الصدق والكذب لذاتها:", options: ["جملة إنشائية", "جملة خبرية", "جملة شرطية", "جملة فعلية فقط"], ans: 1 }
+                ]
+            },
+            {
+                id: 17, category: "الأمثال والحكم",
+                questions: [
+                    { q: "أكمِل الحكمة: «الْوَقْتُ كَالسَّيْفِ، إِنْ لَمْ تَقْطَعْهُ ___»:", options: ["كَسَرَكَ", "قَطَعَكَ", "فَاتَكَ", "تَرَكَكَ"], ans: 1 },
+                    { q: "ما معنى المثل: «لا يُلْدَغُ المؤمنُ من جُحْرٍ واحدٍ مرتين»؟", options: ["ألا يقع في الخطأ نفسه مرتين", "الابتعاد عن الصحراء", "كثرة السفر", "التواضع للناس"], ans: 0 },
+                    { q: "أكمِل المثل: «الصديقُ وقتَ ___»:", options: ["الضيق", "الرحلة", "الفرح", "النوم"], ans: 0 }
+                ]
+            },
+            {
+                id: 18, category: "الأدب العربي",
+                questions: [
+                    { q: "من واضع علم العَروض (أوزان الشعر العربي)؟", options: ["سيبويه", "الخليل بن أحمد الفراهيدي", "أبو الأسود الدؤلي", "الأصمعي"], ans: 1 },
+                    { q: "من صاحب كتاب «البيان والتبيين»؟", options: ["الجاحظ", "ابن الأثير", "ابن قتيبة", "الأصفهاني"], ans: 0 },
+                    { q: "ما اسم أول معجم في اللغة العربية؟", options: ["لسان العرب", "القاموس المحيط", "كتاب العين", "تاج العروس"], ans: 2 }
+                ]
+            },
+            {
+                id: 19, category: "جماليات اللغة العربية",
+                questions: [
+                    { q: "أيُّ الحروف الآتية لا يقبل الاتصال بما بعده في الكتابة؟", options: ["الباء", "الدال", "العين", "الميم"], ans: 1 },
+                    { q: "تُسمّى الكتابة التي تعتمد على الكلمات المعبرة مع الإيجاز الشديد:", options: ["البلاغة", "الأمية", "السذاجة", "التطويل"], ans: 0 },
+                    { q: "ما مفرد كلمة «شُعراء»؟", options: ["شِعر", "شاعِر", "مَشْعَر", "شَعير"], ans: 1 }
+                ]
+            },
+            {
+                id: 20, category: "ألغاز ومهارات عليا",
+                questions: [
+                    { q: "ما جمع كلمة «حَليب»؟", options: ["أحلبة", "حلائب", "حُلُب", "ليس لها جمع (اسم جنس)"], ans: 3 },
+                    { q: "كلمة من 4 حروف إذا أضفت إليها (ال) التعريف أصبحت كلمة واحدة في نطقها، وهي اسم لسورة في القرآن:", options: ["القدر", "الفلق", "الناس", "الشمس"], ans: 2 },
+                    { q: "ما الشيء الذي كلما أخذتَ منه كَبُرَ؟", options: ["الكتاب", "الحُفرة", "الجبل", "النهر"], ans: 1 }
+                ]
+            },
+            {
+                id: 21, category: "النحو والصرف",
+                questions: [
+                    { q: "أيُّ الأفعال الآتية يُعدّ «فعلاً مضارعاً مرفوعاً بثبوت النون»؟", options: ["يكتبُ", "يكتبون", "كتبوا", "اكتبوا"], ans: 1 },
+                    { q: "الفعل «وَعَدَ» يُسمّى في الصرف فعلاً:", options: ["مثالاً (أوله حرف علة)", "أجوف", "ناقصاً", "مضعفاً"], ans: 0 },
+                    { q: "إعراب كلمة (كثيراً) في قولنا: «شكرْتُ اللهَ كثيراً» (أصلها شكراً كثيراً):", options: ["نائب عن المفعول المطلق", "مبتدأ", "فاعل", "مجرور"], ans: 0 }
+                ]
+            },
+            {
+                id: 22, category: "الإملاء المتقدم",
+                questions: [
+                    { q: "تُكتب الألف في آخر الفعل الماضي الثلاثي (دعا) قائمةً لأن أصلها:", options: ["ياء", "واو", "ألف", "همزة"], ans: 1 },
+                    { q: "تُكتب الألف في آخر الفعل الماضي الثلاثي (رمى) مقصورةً لأن أصلها:", options: ["واو", "ياء", "ألف", "نون"], ans: 1 },
+                    { q: "أيُّ الكلمات الآتية كُتبت بشكل صحيح؟", options: ["مسؤل", "مسؤول", "مسأول", "مسئاول"], ans: 1 }
+                ]
+            },
+            {
+                id: 23, category: "البلاغة والأدب",
+                questions: [
+                    { q: "من قائل: «أنا البحرُ في أحشائِهِ الدُّرُّ كامنٌ ... فهل ساءَلوا الغوّاصَ عن صَدَفاتِي» (في حب العربية)؟", options: ["حافظ إبراهيم", "أحمد شوقي", "إيليا أبو ماضي", "بدر شاكر السياب"], ans: 0 },
+                    { q: "الفن الذي يجمع بين النثر والقصص القصيرة المسجوعة في التراث العربي هو:", options: ["المقامة", "الخطابة", "الرسالة", "الوصية"], ans: 0 },
+                    { q: "ما جمع كلمة «عَظِيم» على وزن فُعَلاء؟", options: ["عَظَمَة", "عُظَمَاء", "عَظَايِم", "أَعَاظِم"], ans: 1 }
+                ]
+            },
+            {
+                id: 24, category: "خاتمة كنوز الضاد",
+                questions: [
+                    { q: "أيُّ الجمل الآتية تعبّر عن سلامة اللغة نحوياً؟", options: ["إنَّ اللغةَ العربيةُ جميلةً", "إنَّ اللغةَ العربيةَ جميلةٌ", "إنَّ اللغةُ العربيةَ جميلةٌ", "إنَّ اللغةِ العربيةِ جميلةٌ"], ans: 1 },
+                    { q: "ما وزن كلمة «مِيزَان» في الميزان الصرفي؟", options: ["فِعَال", "مِفْعَال", "مَفْعَل", "فَاعِل"], ans: 1 },
+                    { q: "أكمِل العبارة: «اليوم العالمي للغة العربية» يوافق يوم 18 من شهر:", options: ["يناير", "ديسمبر", "أكتوبر", "مارس"], ans: 1 }
+                ]
+            }
+        ];
+
+        /* =========================================================
+           2. حالة التطبيق والتخزين المحلي (LocalStorage)
+           ========================================================= */
+        let stagesData = [];
+        let state = {
+            playerName: "",
+            completedStages: [], // أرقام المراحل المجتازة (1 إلى 24)
+            soundEnabled: true,
+            currentStageId: null,
+            currentQuestionIndex: 0
+        };
+
+        // تهيئة التطبيق عند تحميل الصفحة
+        window.onload = function() {
+            loadQuestionsData();
+            loadGameState();
+            if (state.playerName && state.completedStages.length > 0) {
+                document.getElementById('continue-btn').classList.remove('hidden');
+                document.getElementById('player-name-input').value = state.playerName;
+            }
+            populateManagerSelect();
+        };
+
+        function loadQuestionsData() {
+            try {
+                const saved = localStorage.getItem('daad_custom_questions_v1');
+                if (saved) {
+                    stagesData = JSON.parse(saved);
+                } else {
+                    stagesData = JSON.parse(JSON.stringify(DEFAULT_STAGES_DATA));
+                }
+            } catch (e) {
+                stagesData = JSON.parse(JSON.stringify(DEFAULT_STAGES_DATA));
+            }
+        }
+
+        function saveGameState() {
+            try {
+                localStorage.setItem('daad_game_state_v1', JSON.stringify({
+                    playerName: state.playerName,
+                    completedStages: state.completedStages,
+                    soundEnabled: state.soundEnabled
+                }));
+            } catch (e) { console.error(e); }
+        }
+
+        function loadGameState() {
+            try {
+                const saved = localStorage.getItem('daad_game_state_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state.playerName = parsed.playerName || "";
+                    state.completedStages = Array.isArray(parsed.completedStages) ? parsed.completedStages : [];
+                    state.soundEnabled = parsed.soundEnabled !== false;
+                    updateSoundIcon();
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        /* =========================================================
+           3. المؤثرات الصوتية عبر Tone.js (بدون روابط خارجية)
+           ========================================================= */
+        let audioInitialized = false;
+        let synth = null;
+
+        async function initAudio() {
+            if (!audioInitialized && window.Tone) {
+                try {
+                    await Tone.start();
+                    synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                    synth.volume.value = -8;
+                    audioInitialized = true;
+                } catch (e) {}
+            }
+        }
+
+        function playSound(type) {
+            if (!state.soundEnabled || !window.Tone) return;
+            initAudio().then(() => {
+                if (!synth) return;
+                const now = Tone.now();
+                if (type === 'correct') {
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.08);
+                    synth.triggerAttackRelease("G5", "8n", now + 0.16);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease("E3", "16n", now);
+                    synth.triggerAttackRelease("C3", "8n", now + 0.12);
+                } else if (type === 'winStage') {
+                    synth.triggerAttackRelease("C5", "8n", now);
+                    synth.triggerAttackRelease("E5", "8n", now + 0.1);
+                    synth.triggerAttackRelease("G5", "8n", now + 0.2);
+                    synth.triggerAttackRelease("C6", "4n", now + 0.32);
+                } else if (type === 'victory') {
+                    const notes = ["C5", "D5", "E5", "G5", "A5", "C6"];
+                    notes.forEach((n, i) => synth.triggerAttackRelease(n, "8n", now + i * 0.1));
+                }
+            });
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            updateSoundIcon();
+            saveGameState();
+        }
+
+        function updateSoundIcon() {
+            const btn = document.getElementById('sound-toggle-btn');
+            if (!btn) return;
+            btn.innerHTML = state.soundEnabled
+                ? '<i class="fa-solid fa-volume-high text-goldBright"></i>'
+                : '<i class="fa-solid fa-volume-xmark text-gray-300"></i>';
+        }
+
+        /* =========================================================
+           4. التنقل بين الشاشات وبدء المسابقة
+           ========================================================= */
+        function startCompetition() {
+            const input = document.getElementById('player-name-input');
+            const name = input.value.trim();
+            const err = document.getElementById('name-error');
+
+            if (!name) {
+                err.classList.remove('hidden');
+                input.classList.add('animate-shake', 'border-red-500');
+                setTimeout(() => input.classList.remove('animate-shake', 'border-red-500'), 500);
+                return;
+            }
+            err.classList.add('hidden');
+            initAudio();
+
+            // إذا كان اسماً جديداً مختلفاً عن السابق، نبدأ رحلة جديدة
+            if (state.playerName !== name) {
+                state.playerName = name;
+                state.completedStages = [];
+            }
+            saveGameState();
+            enterMapScreen();
+        }
+
+        function continueCompetition() {
+            initAudio();
+            enterMapScreen();
+        }
+
+        function enterMapScreen() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('victory-screen').classList.add('hidden');
+            document.getElementById('app-header').classList.remove('hidden');
+            document.getElementById('map-screen').classList.remove('hidden');
+
+            document.getElementById('header-player-name').textContent = state.playerName;
+            renderHeaderProgress();
+            renderSecretPhrase();
+            renderStagesMap();
+        }
+
+        function backToMap() {
+            enterMapScreen();
+        }
+
+        function renderHeaderProgress() {
+            const count = state.completedStages.length;
+            document.getElementById('header-progress-text').textContent = `${count} / 24`;
+            document.getElementById('top-progress-bar').style.width = `${(count / 24) * 100}%`;
+        }
+
+        /* =========================================================
+           5. رسم لوحة العبارة السرية والخريطة التفاعلية
+           ========================================================= */
+        function renderSecretPhrase() {
+            const container = document.getElementById('secret-phrase-container');
+            container.innerHTML = '';
+
+            let globalLetterIndex = 0;
+            const allCompleted = state.completedStages.length === 24;
+
+            SECRET_WORDS.forEach(word => {
+                const wordDiv = document.createElement('div');
+                wordDiv.className = 'flex items-center gap-1.5';
+
+                for (let char of word) {
+                    const stageNum = globalLetterIndex + 1;
+                    const isUnlocked = state.completedStages.includes(stageNum) || allCompleted;
+
+                    const slot = document.createElement('div');
+                    if (isUnlocked) {
+                        slot.className = 'w-8 h-10 sm:w-10 sm:h-12 rounded-xl gold-coin flex items-center justify-center font-amiri font-bold text-xl sm:text-2xl text-emeraldDeep transition-all duration-500 transform hover:scale-110';
+                        slot.textContent = char;
+                        slot.title = `كنز المرحلة ${stageNum}`;
+                    } else {
+                        slot.className = 'w-8 h-10 sm:w-10 sm:h-12 rounded-xl bg-emeraldSoft/80 border-2 border-dashed border-goldPrimary/40 flex items-center justify-center text-goldPrimary/50 text-xs font-bold';
+                        slot.innerHTML = '<i class="fa-solid fa-lock text-[10px]"></i>';
+                        slot.title = `مغلق - اجتز المرحلة ${stageNum}`;
+                    }
+                    wordDiv.appendChild(slot);
+                    globalLetterIndex++;
+                }
+                container.appendChild(wordDiv);
+            });
+        }
+
+        function renderStagesMap() {
+            const grid = document.getElementById('stages-grid');
+            grid.innerHTML = '';
+
+            const nextStageToUnlock = state.completedStages.length + 1;
+
+            stagesData.forEach((stage, idx) => {
+                const stageNum = idx + 1;
+                const isCompleted = state.completedStages.includes(stageNum);
+                const isCurrent = stageNum === nextStageToUnlock;
+                const isLocked = stageNum > nextStageToUnlock;
+
+                const card = document.createElement('button');
+                card.type = 'button';
+
+                if (isCompleted) {
+                    card.className = 'relative p-3 sm:p-4 rounded-2xl bg-gradient-to-b from-goldBright/30 to-goldPrimary/20 border-2 border-goldPrimary text-emeraldDeep shadow-sm hover:shadow-md transition flex flex-col items-center justify-center gap-1';
+                    card.onclick = () => openStageQuiz(stageNum);
+                    card.innerHTML = `
+                        <div class="w-9 h-9 rounded-full gold-coin flex items-center justify-center font-amiri font-bold text-xl text-emeraldDeep mb-1">
+                            ${SECRET_LETTERS[idx]}
+                        </div>
+                        <span class="font-bold text-xs sm:text-sm">المرحلة ${stageNum}</span>
+                        <span class="text-[10px] text-goldDark font-bold truncate w-full">${stage.category}</span>
+                        <i class="fa-solid fa-circle-check text-emeraldLight absolute top-2 left-2 text-sm"></i>
+                    `;
+                } else if (isCurrent) {
+                    card.className = 'relative p-3 sm:p-4 rounded-2xl bg-gradient-to-b from-emeraldDeep to-emeraldLight text-white border-2 border-goldBright current-stage-pulse hover:scale-105 transition flex flex-col items-center justify-center gap-1';
+                    card.onclick = () => openStageQuiz(stageNum);
+                    card.innerHTML = `
+                        <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-goldBright font-bold text-lg mb-1">
+                            ${stageNum}
+                        </div>
+                        <span class="font-bold text-xs sm:text-sm">المرحلة ${stageNum}</span>
+                        <span class="text-[10px] text-goldBright/90 font-medium truncate w-full">${stage.category}</span>
+                    `;
+                } else {
+                    card.className = 'relative p-3 sm:p-4 rounded-2xl bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed flex flex-col items-center justify-center gap-1 opacity-75';
+                    card.disabled = true;
+                    card.innerHTML = `
+                        <div class="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center text-gray-400 mb-1">
+                            <i class="fa-solid fa-lock text-sm"></i>
+                        </div>
+                        <span class="font-bold text-xs sm:text-sm">المرحلة ${stageNum}</span>
+                        <span class="text-[10px] truncate w-full">${stage.category}</span>
+                    `;
+                }
+                grid.appendChild(card);
+            });
+
+            // إظهار زر الشهادة إذا اكتملت الـ 24 مرحلة
+            const finalBanner = document.getElementById('final-cert-banner');
+            if (state.completedStages.length === 24) {
+                finalBanner.classList.remove('hidden');
+            } else {
+                finalBanner.classList.add('hidden');
+            }
+        }
+
+        /* =========================================================
+           6. منطق الأسئلة وإدارة الإجابات داخل كل مرحلة
+           ========================================================= */
+        function openStageQuiz(stageNum) {
+            state.currentStageId = stageNum;
+            state.currentQuestionIndex = 0;
+
+            document.getElementById('map-screen').classList.add('hidden');
+            document.getElementById('victory-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            renderCurrentQuestion();
+        }
+
+        function renderCurrentQuestion() {
+            const stage = stagesData.find(s => s.id === state.currentStageId);
+            const qObj = stage.questions[state.currentQuestionIndex];
+
+            document.getElementById('quiz-stage-title').textContent = `المرحلة ${stage.id} من 24`;
+            document.getElementById('quiz-category-badge').textContent = stage.category;
+            document.getElementById('question-text').textContent = qObj.q;
+
+            // رسم نقاط التقدم للأسئلة الثلاثة
+            const dotsContainer = document.getElementById('stage-q-dots');
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                const dot = document.createElement('span');
+                if (i < state.currentQuestionIndex) {
+                    dot.className = 'w-3.5 h-3.5 rounded-full bg-goldPrimary inline-block border border-goldDark';
+                } else if (i === state.currentQuestionIndex) {
+                    dot.className = 'w-4 h-4 rounded-full bg-emeraldDeep inline-block ring-2 ring-goldBright';
+                } else {
+                    dot.className = 'w-3.5 h-3.5 rounded-full bg-gray-200 inline-block';
+                }
+                dotsContainer.appendChild(dot);
+            }
+
+            // رسم أزرار الخيارات
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            qObj.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn w-full p-4 rounded-2xl border-2 border-goldPrimary/40 bg-emeraldSoft/40 hover:bg-emeraldSoft hover:border-emeraldDeep text-emeraldDeep font-bold text-base sm:text-lg transition text-right flex items-center gap-3';
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-full bg-white border border-goldPrimary/60 flex items-center justify-center text-sm text-goldDark shrink-0">${['أ','ب','ج','د'][idx]}</span>
+                    <span class="flex-grow">${optText}</span>
+                `;
+                btn.onclick = () => checkAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            // إخفاء صندوق التغذية الراجعة
+            const fb = document.getElementById('feedback-box');
+            fb.classList.add('hidden');
+            document.getElementById('next-q-btn').classList.add('hidden');
+        }
+
+        function checkAnswer(selectedIndex, btnEl) {
+            const stage = stagesData.find(s => s.id === state.currentStageId);
+            const qObj = stage.questions[state.currentQuestionIndex];
+            const fb = document.getElementById('feedback-box');
+            const fbText = document.getElementById('feedback-text');
+            const nextBtn = document.getElementById('next-q-btn');
+            const allBtns = document.querySelectorAll('.option-btn');
+
+            if (selectedIndex === qObj.ans) {
+                // إجابة صحيحة
+                playSound('correct');
+                allBtns.forEach(b => b.disabled = true);
+                btnEl.className = 'option-btn w-full p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-100 text-emerald-900 font-bold text-base sm:text-lg transition text-right flex items-center gap-3 shadow-md';
+
+                fb.className = 'rounded-2xl p-4 text-center font-bold bg-emerald-50 border border-emerald-300 text-emerald-800 animate-fade-in-up';
+                const praises = ["إجابة رائعة وموفقة! ✨", "أحسنت! أبدعت في لغة الضاد! 🌟", "إجابة صحيحة! استمر في التألق! 🏆"];
+                fbText.textContent = praises[state.currentQuestionIndex % praises.length];
+                fb.classList.remove('hidden');
+
+                if (state.currentQuestionIndex < 2) {
+                    nextBtn.innerHTML = 'السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>';
+                } else {
+                    nextBtn.innerHTML = 'احصل على الحرف الذهبي! <i class="fa-solid fa-gem mr-1"></i>';
+                }
+                nextBtn.classList.remove('hidden');
+
+                // احتفال خفيف
+                if (window.confetti) {
+                    confetti({ particleCount: 35, spread: 50, origin: { y: 0.7 }, colors: ['#0B4D3C', '#C5A059', '#E5C158'] });
+                }
+            } else {
+                // إجابة خاطئة - إعطاء فرصة لإعادة المحاولة
+                playSound('wrong');
+                btnEl.classList.add('animate-shake', 'border-red-400', 'bg-red-50', 'text-red-800');
+                setTimeout(() => {
+                    btnEl.classList.remove('animate-shake');
+                }, 450);
+
+                fb.className = 'rounded-2xl p-4 text-center font-bold bg-amber-50 border border-amber-300 text-amber-800';
+                fbText.textContent = "محاولة جميلة! فكّر قليلاً وحاول مرة أخرى.";
+                fb.classList.remove('hidden');
+                nextBtn.classList.add('hidden');
+            }
+        }
+
+        function handleNextStep() {
+            if (state.currentQuestionIndex < 2) {
+                state.currentQuestionIndex++;
+                renderCurrentQuestion();
+            } else {
+                // اجتاز الأسئلة الثلاثة بنجاح!
+                completeCurrentStage();
+            }
+        }
+
+        function completeCurrentStage() {
+            const stageNum = state.currentStageId;
+            const isNewlyCompleted = !state.completedStages.includes(stageNum);
+
+            if (isNewlyCompleted) {
+                state.completedStages.push(stageNum);
+                state.completedStages.sort((a, b) => a - b);
+                saveGameState();
+            }
+
+            playSound('winStage');
+            if (window.confetti) {
+                confetti({ particleCount: 100, spread: 80, origin: { y: 0.6 }, colors: ['#0B4D3C', '#C5A059', '#E5C158', '#FFFFFF'] });
+            }
+
+            // إظهار نافذة الحرف الذهبي المكتسب
+            const letter = SECRET_LETTERS[stageNum - 1];
+            document.getElementById('modal-stage-name').textContent = `أتممت المرحلة ${stageNum} بنجاح!`;
+            document.getElementById('modal-earned-letter').textContent = letter;
+            document.getElementById('letter-modal').classList.remove('hidden');
+        }
+
+        function closeLetterModal() {
+            document.getElementById('letter-modal').classList.add('hidden');
+            if (state.completedStages.length === 24) {
+                showFinalCelebration();
+            } else {
+                enterMapScreen();
+            }
+        }
+
+        /* =========================================================
+           7. شاشة الاحتفال النهائي والشهادة الإلكترونية
+           ========================================================= */
+        function showFinalCelebration() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('map-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('victory-screen').classList.remove('hidden');
+
+            document.getElementById('cert-player-name').textContent = state.playerName;
+            renderHeaderProgress();
+
+            playSound('victory');
+            if (window.confetti) {
+                const duration = 3 * 1000;
+                const end = Date.now() + duration;
+                (function frame() {
+                    confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#0B4D3C', '#C5A059', '#E5C158'] });
+                    confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#0B4D3C', '#C5A059', '#E5C158'] });
+                    if (Date.now() < end) requestAnimationFrame(frame);
+                }());
+            }
+        }
+
+        function resetGameConfirm() {
+            state.playerName = "";
+            state.completedStages = [];
+            saveGameState();
+            document.getElementById('player-name-input').value = "";
+            document.getElementById('continue-btn').classList.add('hidden');
+            document.getElementById('victory-screen').classList.add('hidden');
+            document.getElementById('app-header').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+        }
+
+        /* =========================================================
+           8. نظام إدارة وتعديل الأسئلة (للمعلمات)
+           ========================================================= */
+        function openQuestionManager() {
+            renderManagerQuestions();
+            document.getElementById('manager-modal').classList.remove('hidden');
+        }
+
+        function closeQuestionManager() {
+            document.getElementById('manager-modal').classList.add('hidden');
+        }
+
+        function populateManagerSelect() {
+            const sel = document.getElementById('manager-stage-select');
+            sel.innerHTML = '';
+            stagesData.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.id;
+                opt.textContent = `المرحلة ${s.id} - ${s.category}`;
+                sel.appendChild(opt);
+            });
+        }
+
+        function renderManagerQuestions() {
+            const stageId = parseInt(document.getElementById('manager-stage-select').value || 1);
+            const stage = stagesData.find(s => s.id === stageId);
+            const container = document.getElementById('manager-questions-list');
+            container.innerHTML = '';
+
+            stage.questions.forEach((qObj, qIdx) => {
+                const div = document.createElement('div');
+                div.className = 'p-3 bg-emeraldSoft/60 rounded-xl border border-goldPrimary/30 space-y-2';
+                div.innerHTML = `
+                    <p class="font-bold text-xs text-emeraldDeep">السؤال ${qIdx + 1}:</p>
+                    <input type="text" data-qidx="${qIdx}" data-field="q" value="${qObj.q.replace(/"/g, '&quot;')}" class="w-full p-2 text-sm border rounded-lg bg-white">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${qObj.options.map((o, oIdx) => `
+                            <div class="flex items-center gap-1.5">
+                                <input type="radio" name="ans-${qIdx}" value="${oIdx}" ${qObj.ans === oIdx ? 'checked' : ''} data-qidx="${qIdx}" data-field="ans">
+                                <input type="text" data-qidx="${qIdx}" data-oidx="${oIdx}" data-field="opt" value="${o.replace(/"/g, '&quot;')}" class="w-full p-1.5 text-xs border rounded-lg bg-white">
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function saveManagerChanges() {
+            const stageId = parseInt(document.getElementById('manager-stage-select').value || 1);
+            const stage = stagesData.find(s => s.id === stageId);
+            const container = document.getElementById('manager-questions-list');
+
+            container.querySelectorAll('input[data-field="q"]').forEach(inp => {
+                stage.questions[inp.dataset.qidx].q = inp.value;
+            });
+            container.querySelectorAll('input[data-field="opt"]').forEach(inp => {
+                stage.questions[inp.dataset.qidx].options[inp.dataset.oidx] = inp.value;
+            });
+            container.querySelectorAll('input[data-field="ans"]:checked').forEach(inp => {
+                stage.questions[inp.dataset.qidx].ans = parseInt(inp.value);
+            });
+
+            localStorage.setItem('daad_custom_questions_v1', JSON.stringify(stagesData));
+            closeQuestionManager();
+            if (!document.getElementById('quiz-screen').classList.contains('hidden')) {
+                renderCurrentQuestion();
+            }
+        }
+
+        function restoreDefaultQuestions() {
+            stagesData = JSON.parse(JSON.stringify(DEFAULT_STAGES_DATA));
+            localStorage.removeItem('daad_custom_questions_v1');
+            renderManagerQuestions();
+        }
+    </script>
+</body>
+</html>
